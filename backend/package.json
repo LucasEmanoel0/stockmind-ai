@@ -4,7 +4,9 @@
   "description": "E-commerce inteligente de hardware com montagem de\r computadores, verificação de compatibilidade, gestão\r de estoque e previsão de demanda utilizando\r inteligência artificial.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
   },
   "repository": {
     "type": "git",
