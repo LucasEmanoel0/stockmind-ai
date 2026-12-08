@@ -1,0 +1,11 @@
+import type {modelProduct} from "../models/product.model.js";
+
+export class ProductsRepository {
+    private products: modelProduct[] = [{ id: 1, name: "Product 1", price: 100, stock: 10, category: "GPU" },{ id: 2, name: "Product 2", price: 200, stock: 5, category: "CPU" },{ id: 3, name: "Product 3", price: 300, stock: 2, category: "Motherboard" }];
+
+    getAllProducts(): modelProduct[] {
+        return this.products;
+    }
+
+}
+
