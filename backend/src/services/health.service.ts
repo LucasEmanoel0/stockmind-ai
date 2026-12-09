@@ -1,4 +1,12 @@
+
+
+
+
 export class HealthService{
+
+    constructor(){
+
+    }
 
     getStatus(){
 
