@@ -7,5 +7,33 @@ export class ProductsRepository {
         return this.products;
     }
 
-}
+    createProduct(product: modelProduct): modelProduct{
+        this.products.push(product);
+        return product;
+    }
 
+    getProductById(id: number) : modelProduct | undefined {
+    
+        return this.products.find(product=> product.id === id);
+
+
+    }
+    updateProduct(id: number, updatedProduct: modelProduct): modelProduct | undefined {
+        const index = this.products.findIndex(product => product.id === id);
+        if (index !== -1) {
+            this.products[index] = { ...this.products[index], ...updatedProduct };
+            this.products[index].id = id;
+            return this.products[index];
+        }
+        return undefined;
+    }
+
+    deleteProduct(id: number): boolean {
+        const index = this.products.findIndex(product => product.id === id);
+        if (index !== -1) {
+            this.products.splice(index, 1);
+            return true;
+        }
+        return false;
+    }
+}
