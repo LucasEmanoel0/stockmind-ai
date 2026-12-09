@@ -34,6 +34,7 @@ export class ProductsController{
 
     getProductById = (req: Request, res: Response) => {
         const productId = Number(req.params.id);
+
         if(Number.isInteger(productId) === false || productId <= 0) {
             res.status(400).json({ error: "Invalid product ID" });
             return;
@@ -69,6 +70,28 @@ export class ProductsController{
             if (error instanceof NotFoundError) {
                 res.status(404).json({ error: error.message });
             }else if (error instanceof ValidationError) {
+                res.status(400).json({ error: error.message });
+            } else {
+                res.status(500).json({ error: "Internal server error" });
+            }
+        }
+    }
+
+    deleteProduct = (req: Request, res: Response) => {
+        const productId = Number(req.params.id);
+
+        if(Number.isInteger(productId) === false || productId <= 0) {
+            res.status(400).json({ error: "Invalid product ID" });
+            return;
+        }
+
+        try {
+            const result = this.productsService.deleteProduct(productId);
+            res.status(200).json({ message: "Product deleted successfully" ,result: result});
+        } catch (error) {
+            if (error instanceof NotFoundError) {
+                res.status(404).json({ error: error.message });
+            } else if (error instanceof ValidationError) {
                 res.status(400).json({ error: error.message });
             } else {
                 res.status(500).json({ error: "Internal server error" });

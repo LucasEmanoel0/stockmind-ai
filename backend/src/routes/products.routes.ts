@@ -14,4 +14,5 @@ productsRouter.get("/", productsControllerInstance.getAllProducts);
 productsRouter.post("/", productsControllerInstance.createProduct);
 productsRouter.get("/:id", productsControllerInstance.getProductById);
 productsRouter.put("/:id", productsControllerInstance.updateProduct);
+productsRouter.delete("/:id", productsControllerInstance.deleteProduct);
 export default productsRouter;

@@ -58,4 +58,11 @@ export class ProductsService{
         }
         return result;
     }
+    deleteProduct(id: number): boolean {
+        const result = this.productsRepository.deleteProduct(id);
+        if(!result){
+            throw new NotFoundError(`Product with id ${id} not found`);
+        }
+        return result;
+}
 }
