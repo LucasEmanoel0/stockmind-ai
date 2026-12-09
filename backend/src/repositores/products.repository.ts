@@ -18,6 +18,13 @@ export class ProductsRepository {
 
 
     }
-
+    updateProduct(id: number, updatedProduct: modelProduct): modelProduct | undefined {
+        const index = this.products.findIndex(product => product.id === id);
+        if (index !== -1) {
+            this.products[index] = { ...this.products[index], ...updatedProduct };
+            this.products[index].id = id;
+            return this.products[index];
+        }
+        return undefined;
+    }
 }
-

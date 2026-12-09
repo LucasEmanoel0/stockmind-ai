@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import type { ProductsService } from "../services/products.service.js";
+import { ValidationError } from "../errors/validation.error.js";
+import { NotFoundError } from "../errors/not-found.error.js";
 
 
 export class ProductsController{
@@ -20,13 +22,19 @@ export class ProductsController{
             const newProduct = this.productsService.createProduct(productData);
             res.status(201).json(newProduct);
         } catch (error) {
-            res.status(400).json({ error: (error as Error).message });
+            if (error instanceof ValidationError) {
+                res.status(400).json({ error: error.message });
+            } else if (error instanceof NotFoundError) {
+                res.status(404).json({ error: error.message });
+            } else {
+                res.status(500).json({ error: "Internal server error" });
+            }
         }
     }
 
     getProductById = (req: Request, res: Response) => {
         const productId = Number(req.params.id);
-        if(isNaN(productId) || productId < 0) {
+        if(Number.isInteger(productId) === false || productId <= 0) {
             res.status(400).json({ error: "Invalid product ID" });
             return;
         }
@@ -35,7 +43,36 @@ export class ProductsController{
             const product = this.productsService.getProductById(productId);
             res.status(200).json(product);
         } catch (error) {
-            res.status(404).json({ error: (error as Error).message });
+            if (error instanceof NotFoundError) {
+                res.status(404).json({ error: error.message });
+            } else if (error instanceof ValidationError) {
+                res.status(400).json({ error: error.message });
+            } else {
+                res.status(500).json({ error: "Internal server error" });
+            }
+        }
+    }
+
+    updateProduct = (req: Request, res: Response) => {
+        const productId = Number(req.params.id);
+        const updatedProductData = req.body;
+
+        if( Number.isInteger(productId) === false || productId <= 0) {
+            res.status(400).json({ error: "Invalid product ID" });
+            return;
+        }
+
+        try {
+            const updatedProduct = this.productsService.updateProduct(productId, updatedProductData);
+            res.status(200).json(updatedProduct);
+        } catch (error) {
+            if (error instanceof NotFoundError) {
+                res.status(404).json({ error: error.message });
+            }else if (error instanceof ValidationError) {
+                res.status(400).json({ error: error.message });
+            } else {
+                res.status(500).json({ error: "Internal server error" });
+            }
         }
     }
 }

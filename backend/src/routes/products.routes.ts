@@ -13,5 +13,5 @@ const productsRouter = express.Router();
 productsRouter.get("/", productsControllerInstance.getAllProducts);
 productsRouter.post("/", productsControllerInstance.createProduct);
 productsRouter.get("/:id", productsControllerInstance.getProductById);
-
+productsRouter.put("/:id", productsControllerInstance.updateProduct);
 export default productsRouter;
