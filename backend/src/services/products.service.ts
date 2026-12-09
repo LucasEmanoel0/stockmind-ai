@@ -30,4 +30,12 @@ export class ProductsService{
 
         return product;
     }
+
+    getProductById(id: number): modelProduct {
+        const result = this.productsRepository.getProductById(id);
+        if(!result){
+            throw new Error(`Product with id ${id} not found`);
+        }
+        return result;
+    }
 }

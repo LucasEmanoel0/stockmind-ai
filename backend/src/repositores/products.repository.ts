@@ -12,5 +12,12 @@ export class ProductsRepository {
         return product;
     }
 
+    getProductById(id: number) : modelProduct | undefined {
+    
+        return this.products.find(product=> product.id === id);
+
+
+    }
+
 }
 

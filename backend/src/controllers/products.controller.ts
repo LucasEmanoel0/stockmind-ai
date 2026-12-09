@@ -24,5 +24,18 @@ export class ProductsController{
         }
     }
 
-  
+    getProductById = (req: Request, res: Response) => {
+        const productId = Number(req.params.id);
+        if(isNaN(productId) || productId < 0) {
+            res.status(400).json({ error: "Invalid product ID" });
+            return;
+        }
+
+        try {
+            const product = this.productsService.getProductById(productId);
+            res.status(200).json(product);
+        } catch (error) {
+            res.status(404).json({ error: (error as Error).message });
+        }
+    }
 }
