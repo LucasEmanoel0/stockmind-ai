@@ -7,5 +7,10 @@ export class ProductsRepository {
         return this.products;
     }
 
+    createProduct(product: modelProduct): modelProduct{
+        this.products.push(product);
+        return product;
+    }
+
 }
 

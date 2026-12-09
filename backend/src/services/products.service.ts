@@ -14,4 +14,20 @@ export class ProductsService{
         return this.productsRepository.getAllProducts();
 
     }
+    createProduct(product:modelProduct):modelProduct{
+
+
+        if(!product.name){
+            throw new Error("Product name is required");
+        }
+        if(product.price <= 0){
+            throw new Error("Product price must be greater than 0");
+        }
+        if(product.stock < 0){
+            throw new Error("Product stock must be greater than or equal to 0");
+        }
+        this.productsRepository.createProduct(product);
+
+        return product;
+    }
 }

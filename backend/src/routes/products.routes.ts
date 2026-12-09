@@ -11,5 +11,6 @@ const productsControllerInstance = new ProductsController(productsServiceInstanc
 const productsRouter = express.Router();
 
 productsRouter.get("/", productsControllerInstance.getAllProducts);
+productsRouter.post("/", productsControllerInstance.createProduct);
 
 export default productsRouter;

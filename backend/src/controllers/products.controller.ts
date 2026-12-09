@@ -13,4 +13,16 @@ export class ProductsController{
         const products = this.productsService.getAllProducts();
         res.status(200).json(products);
     }
+
+    createProduct = (req: Request, res: Response) => {
+        const productData = req.body;
+       try {
+            const newProduct = this.productsService.createProduct(productData);
+            res.status(201).json(newProduct);
+        } catch (error) {
+            res.status(400).json({ error: (error as Error).message });
+        }
+    }
+
+  
 }
